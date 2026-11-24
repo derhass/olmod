@@ -456,7 +456,8 @@ namespace GameMod
                             break;
                     }
                     UIManager.ControllerMenu();
-                    if (IsTab(MenuManager.m_menu_micro_state))
+                    bool wheelScrollsBots = MenuManager.m_menu_micro_state == Bots.BotSettingsPage.MICRO_STATE && MouseWheel.IsTurning && Bots.BotSettingsPage.IsWheelOverScrollableTable;
+                    if (IsTab(MenuManager.m_menu_micro_state) && !wheelScrollsBots)
                     {
                         int tab = Array.IndexOf(tabs, MenuManager.m_menu_micro_state);
                         if (Controls.JustPressed(CCInput.MENU_PGUP))

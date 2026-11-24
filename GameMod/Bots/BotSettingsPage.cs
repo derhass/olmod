@@ -174,14 +174,22 @@ namespace GameMod.Bots
                 uie.DrawStringSmall(choice == BotSettings.RANDOM ? "?" : "-", position, 0.5f, StringOffset.CENTER, color, 1f);
         }
 
+        public static bool IsWheelOverScrollableTable
+        {
+            get
+            {
+                Vector2 mouse = UIManager.m_mouse_pos;
+                bool isOverTable = Mathf.Abs(mouse.x) < SCROLLBAR_X + 14f && mouse.y > TABLE_TOP && mouse.y < TABLE_BOTTOM;
+                return UIManager.m_menu_use_mouse && isOverTable && HiddenRows > 0;
+            }
+        }
+
         public static void Update()
         {
             if (UIManager.m_menu_selection < 0 && Input.GetMouseButtonDown(0))
                 StopEditing();
-            Vector2 mouse = UIManager.m_mouse_pos;
             int wheel = MouseWheel.Step();
-            bool isOverTable = Mathf.Abs(mouse.x) < SCROLLBAR_X + 14f && mouse.y > TABLE_TOP && mouse.y < TABLE_BOTTOM;
-            if (UIManager.m_menu_use_mouse && isOverTable && wheel != 0)
+            if (IsWheelOverScrollableTable && wheel != 0)
                 firstRow = Mathf.Clamp(firstRow + wheel, 0, HiddenRows);
         }
 
