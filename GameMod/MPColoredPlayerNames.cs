@@ -50,7 +50,6 @@ namespace GameMod
         }
 
         // color the player names in the killfeed
-        [HarmonyPriority(Priority.Last)]
         [HarmonyPatch(typeof(UIElement), "DrawRecentKillsMP")]
         class MPPlayerDistinction_UIElement_DrawRecentKillsMP
         {
@@ -64,6 +63,7 @@ namespace GameMod
                 return !(isActive && NetworkMatch.GetMode() == MatchMode.ANARCHY) ? original : GetPlayerColorByName(GameplayManager.RecentKillerNames[i]) * 0.75f;
             }
 
+            [HarmonyPriority(Priority.Last)]
             static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
                 int count = 0;
