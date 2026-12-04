@@ -1,0 +1,223 @@
+# Reviewed differences between pyro aeeab79 and refactor/architecture (2026-12-04).
+# One difference per line, exactly as compare.py prints it.
+
+# ModPrefs.Load/Flush, Console.RegisterCommands and the replay recorder call their features directly instead of patching olmod code.
+patch missing: GameMod.Console::RegisterCommands() | Postfix | MapBake+MapBake_RegisterCommands
+patch missing: GameMod.Console::RegisterCommands() | Postfix | MapView+MapView_RegisterCommands
+patch missing: GameMod.Console::RegisterCommands() | Postfix | Benchmark+Benchmark_RegisterCommands
+patch missing: GameMod.Console::RegisterCommands() | Postfix | Commands_RegisterCommands
+patch missing: GameMod.Console::RegisterCommands() | Postfix | SelfUpdate_Console_RegisterCommands
+patch missing: GameMod.MPClientShipReckoning::AddNewPlayerSnapshot(NewPlayerSnapshotToClientMessage,SnapshotVersion) | Postfix | Recorder+Recorder_AddNewPlayerSnapshot
+patch missing: GameMod.MPInstareap+MassdriverProjectile::Fire(Vector3,Quaternion,Vector3,Vector3,Boolean) | Postfix | Recorder+Recorder_MassdriverProjectile_Fire
+patch missing: GameMod.ModPrefs::Flush(String) | Prefix | GfxQuality_ModPrefs_Flush
+patch missing: GameMod.ModPrefs::Flush(String) | Prefix | GpuPerf_ModPrefs_Flush
+patch missing: GameMod.ModPrefs::Flush(String) | Prefix | ImpactMarks_ModPrefs_Flush
+patch missing: GameMod.ModPrefs::Load(String) | Postfix | GfxQuality_ModPrefs_Load
+patch missing: GameMod.ModPrefs::Load(String) | Postfix | GpuPerf_ModPrefs_Load
+patch missing: GameMod.ModPrefs::Load(String) | Postfix | ImpactMarks_ModPrefs_Load
+
+# Override: full copy of MenuManager.ControlsOptionsUpdate replaces 4 transpilers.
+patch added: Overload.MenuManager::ControlsOptionsUpdate() | Prefix | MenuManager_ControlsOptionsUpdate_Override
+patch missing: Overload.MenuManager::ControlsOptionsUpdate() | Transpiler | AxisCountFix+AxisCountFix_MenuManager_ControlsOptionsUpdate
+patch missing: Overload.MenuManager::ControlsOptionsUpdate() | Transpiler | Controllers_MenuManager_ControlsOptionsUpdate
+patch missing: Overload.MenuManager::ControlsOptionsUpdate() | Transpiler | JoystickRotationFix+JoystickRotationFix_ControlsOptionsUpdate
+patch missing: Overload.MenuManager::ControlsOptionsUpdate() | Transpiler | Menus_MenuManager_ControlsOptionsUpdate
+il only in base: Overload.MenuManager::ControlsOptionsUpdate()
+
+# Override: full copy of PlayerShip.Update replaces 4 transpilers.
+patch added: Overload.PlayerShip::Update() | Prefix | PlayerShip_Update_Override
+patch missing: Overload.PlayerShip::Update() | Transpiler | MPCloak_PlayerShip_Update
+patch missing: Overload.PlayerShip::Update() | Transpiler | MPDirectionalWarning_PlayerShip_Update
+patch missing: Overload.PlayerShip::Update() | Transpiler | MPLoadouts_PlayerShip_Update
+patch missing: Overload.PlayerShip::Update() | Transpiler | MPTeams_PlayerShip_Update
+il only in base: Overload.PlayerShip::Update()
+
+# Override: full copy of UIElement.DrawControlsMenu replaces 4 transpilers.
+patch added: Overload.UIElement::DrawControlsMenu() | Prefix | UIElement_DrawControlsMenu_Override
+patch missing: Overload.UIElement::DrawControlsMenu() | Transpiler | Controllers_UIElement_DrawControlsMenu
+patch missing: Overload.UIElement::DrawControlsMenu() | Transpiler | JoystickCurveEditor+JoystickCurveEditor_DrawControlsMenu
+patch missing: Overload.UIElement::DrawControlsMenu() | Transpiler | JoystickRotationFix+JoystickRotationFix_DrawControlsMenu
+patch missing: Overload.UIElement::DrawControlsMenu() | Transpiler | Menus_UIElement_DrawControlsMenu
+il only in base: Overload.UIElement::DrawControlsMenu()
+
+# Override: full copy of UIElement.DrawHUD replaces 4 transpilers.
+patch added: Overload.UIElement::DrawHUD() | Prefix | UIElement_DrawHUD_Override
+patch missing: Overload.UIElement::DrawHUD() | Transpiler | FixFPSCalculation
+patch missing: Overload.UIElement::DrawHUD() | Transpiler | MPDeathReview_UIElement_DrawHUD
+patch missing: Overload.UIElement::DrawHUD() | Transpiler | MPPacketStatus_UIElement_DrawHUD
+patch missing: Overload.UIElement::DrawHUD() | Transpiler | MPTeamsHUDPatch
+il only in base: Overload.UIElement::DrawHUD()
+
+# Override: full copy of UIElement.DrawMainMenu replaces 3 transpilers. MainMenuRows.DrawFallback was deleted because the override cannot miss its anchors.
+patch missing: Overload.UIElement::DrawMainMenu() | Postfix | UIElement_DrawMainMenu
+patch added: Overload.UIElement::DrawMainMenu() | Prefix | UIElement_DrawMainMenu_Override
+patch missing: Overload.UIElement::DrawMainMenu() | Transpiler | MenuMusic_UIElement_DrawMainMenu
+patch missing: Overload.UIElement::DrawMainMenu() | Transpiler | UIElement_DrawMainMenu
+patch missing: Overload.UIElement::DrawMainMenu() | Transpiler | PVersionDisplay
+il only in base: Overload.UIElement::DrawMainMenu()
+
+# MPTeams: the three identical GetMessageColorIndex helpers got one name each when their classes merged. Same body.
+il differs: Overload.NetworkMessageManager::AddFullChatMessage(Int32,String,MpTeam,String)
+il differs: Overload.NetworkMessageManager::AddKillMessage(String,Int32,MpTeam,String,Int32,MpTeam,Int32)
+il differs: Overload.NetworkMessageManager::AddQuickChatMessage(Int32,String,MpTeam,Int32,PlayerPlatform)
+
+# 2026-12-04 conversion: each stacked transpiler set below became one override in GameMod/Overrides/.
+
+# Override: full copy of Item.OnTriggerEnter replaces 2 transpilers.
+patch added: Item::OnTriggerEnter(Collider) | Prefix | Item_OnTriggerEnter_Override
+patch missing: Item::OnTriggerEnter(Collider) | Transpiler | MPClassic_Item_OnTriggerEnter
+patch missing: Item::OnTriggerEnter(Collider) | Transpiler | MPNoDupes_OnTriggerEnter
+il only in base: Item::OnTriggerEnter(Collider)
+
+# Override: full copy of NetworkMatch.ProcessLobby replaces 2 transpilers.
+patch added: NetworkMatch::ProcessLobby() | Prefix | NetworkMatch_ProcessLobby_Override
+patch missing: NetworkMatch::ProcessLobby() | Transpiler | JIPProcessLobby
+patch missing: NetworkMatch::ProcessLobby() | Transpiler | MPTweaks_NetworkMatch_ProcessLobby
+il only in base: NetworkMatch::ProcessLobby()
+
+# Override: full copy of NetworkMatch.StartMatchMakerRequest replaces 2 transpilers.
+patch added: NetworkMatch::StartMatchMakerRequest() | Prefix | NetworkMatch_StartMatchMakerRequest_Override
+patch missing: NetworkMatch::StartMatchMakerRequest() | Transpiler | JIPMinPlayerPatch
+patch missing: NetworkMatch::StartMatchMakerRequest() | Transpiler | MPModPrivateData_NetworkMatch_StartMatchMakerRequest
+il only in base: NetworkMatch::StartMatchMakerRequest()
+
+# Override: full copy of Player.OnKilledByPlayer replaces 3 transpilers.
+patch added: Overload.Player::OnKilledByPlayer(DamageInfo) | Prefix | Player_OnKilledByPlayer_Override
+patch missing: Overload.Player::OnKilledByPlayer(DamageInfo) | Transpiler | LogOnKill
+patch missing: Overload.Player::OnKilledByPlayer(DamageInfo) | Transpiler | MPDeathReview_Player_OnKilledByPlayer
+patch missing: Overload.Player::OnKilledByPlayer(DamageInfo) | Transpiler | MonsterballDisableKillScore
+il only in base: Overload.Player::OnKilledByPlayer(DamageInfo)
+
+# Override: full copy of PlayerShip.DyingUpdate replaces 2 transpilers.
+patch added: Overload.PlayerShip::DyingUpdate() | Prefix | PlayerShip_DyingUpdate_Override
+patch missing: Overload.PlayerShip::DyingUpdate() | Transpiler | MPDeathExplosion_PlayerShip_DyingUpdate
+patch missing: Overload.PlayerShip::DyingUpdate() | Transpiler | MPTeams_PlayerShip_DyingUpdate
+il only in base: Overload.PlayerShip::DyingUpdate()
+
+# Override: full copy of PlayerShip.FixedUpdateProcessControlsInternal replaces 5 transpilers.
+patch added: Overload.PlayerShip::FixedUpdateProcessControlsInternal() | Prefix | PlayerShip_FixedUpdateProcessControlsInternal_Override
+patch missing: Overload.PlayerShip::FixedUpdateProcessControlsInternal() | Transpiler | JoystickRotationFix+JoystickRotationFix_FixedUpdateProcessControlsInternal
+patch missing: Overload.PlayerShip::FixedUpdateProcessControlsInternal() | Transpiler | MPObserverFixedUpdateProcess
+patch missing: Overload.PlayerShip::FixedUpdateProcessControlsInternal() | Transpiler | MPServerOptimization+MPServerOptimization_FixedUpdateProcessControlsInternal
+patch missing: Overload.PlayerShip::FixedUpdateProcessControlsInternal() | Transpiler | MPSniperPacketsFixedUpdateProcessControlsInternal
+patch missing: Overload.PlayerShip::FixedUpdateProcessControlsInternal() | Transpiler | MouseSlidingFix_PlayerShip_FixedUpdateProcessControlsInternal
+il only in base: Overload.PlayerShip::FixedUpdateProcessControlsInternal()
+
+# Override: full copy of PlayerShip.MaybeFireWeapon replaces 4 transpilers.
+patch added: Overload.PlayerShip::MaybeFireWeapon() | Prefix | PlayerShip_MaybeFireWeapon_Override
+patch missing: Overload.PlayerShip::MaybeFireWeapon() | Transpiler | Cyclone+MPWeaponBehavior_Cyclone_PlayerShip_MaybeFireWeapon
+patch missing: Overload.PlayerShip::MaybeFireWeapon() | Transpiler | MPClassic_PlayerShip_MaybeFireWeapon
+patch missing: Overload.PlayerShip::MaybeFireWeapon() | Transpiler | MPSniperPacketsMaybeFireWeapon
+patch missing: Overload.PlayerShip::MaybeFireWeapon() | Transpiler | MPWeaponBehavior+Thunderbolt+MPWeaponBehavior_Thunderbolt_PlayerShip_ThunderCharge+MPWeaponBehavior_Thunderbolt_PlayerShip_MaybeFireWeapon
+il only in base: Overload.PlayerShip::MaybeFireWeapon()
+
+# Override: full copy of PlayerShip.ThunderCharge replaces 2 transpilers.
+patch added: Overload.PlayerShip::ThunderCharge() | Prefix | PlayerShip_ThunderCharge_Override
+patch missing: Overload.PlayerShip::ThunderCharge() | Transpiler | MPWeaponBehavior+Thunderbolt+MPWeaponBehavior_Thunderbolt_PlayerShip_ThunderCharge
+patch missing: Overload.PlayerShip::ThunderCharge() | Transpiler | SPThunderboltShakeFix+FixThunderboltShake
+il only in base: Overload.PlayerShip::ThunderCharge()
+
+# Override: full copy of PlayerShip.UpdateReadImmediateControls replaces 3 transpilers.
+patch added: Overload.PlayerShip::UpdateReadImmediateControls() | Prefix | PlayerShip_UpdateReadImmediateControls_Override
+patch missing: Overload.PlayerShip::UpdateReadImmediateControls() | Transpiler | ControlsExt_PatchArraySizes
+patch missing: Overload.PlayerShip::UpdateReadImmediateControls() | Transpiler | MPAutomap_PlayerShip_UpdateReadImmediateControls
+patch missing: Overload.PlayerShip::UpdateReadImmediateControls() | Transpiler | PrevWeaponFix
+il only in base: Overload.PlayerShip::UpdateReadImmediateControls()
+
+# Override: full copy of Projectile.Fire replaces 2 transpilers.
+patch added: Projectile::Fire(Vector3,Quaternion,GameObject,ProjTeam,Single,WeaponUnlock,Boolean,Int32) | Prefix | Projectile_Fire_Override
+patch missing: Projectile::Fire(Vector3,Quaternion,GameObject,ProjTeam,Single,WeaponUnlock,Boolean,Int32) | Transpiler | CrusherTrails_Projectile_Fire
+patch missing: Projectile::Fire(Vector3,Quaternion,GameObject,ProjTeam,Single,WeaponUnlock,Boolean,Int32) | Transpiler | MultiplayerProjectiles+MultiplayerProjectiles_Projectile_Fire
+il only in base: Projectile::Fire(Vector3,Quaternion,GameObject,ProjTeam,Single,WeaponUnlock,Boolean,Int32)
+
+# Override: full copy of Projectile.FixedUpdateDynamic replaces 2 transpilers.
+patch added: Projectile::FixedUpdateDynamic() | Prefix | Projectile_FixedUpdateDynamic_Override
+patch missing: Projectile::FixedUpdateDynamic() | Transpiler | MPHomingFixed
+patch missing: Projectile::FixedUpdateDynamic() | Transpiler | MultiplayerProjectiles+MultiplayerProjectiles_Projectile_FixedUpdateDynamic
+il only in base: Projectile::FixedUpdateDynamic()
+
+# Override: full copy of Projectile.SteerTowardsTarget replaces 2 transpilers.
+patch added: Projectile::SteerTowardsTarget() | Prefix | Projectile_SteerTowardsTarget_Override
+patch missing: Projectile::SteerTowardsTarget() | Transpiler | MPDirectionalWarning_Projectile_SteerTowardsTarget
+patch missing: Projectile::SteerTowardsTarget() | Transpiler | MPHomingSteer
+il only in base: Projectile::SteerTowardsTarget()
+
+# Override: full copy of ProjectileManager.FireProjectile replaces 2 transpilers.
+patch added: Overload.ProjectileManager::FireProjectile(ProjPrefab,Vector3,Quaternion,GameObject,Single,ProjTeam,WeaponUnlock,Boolean,Int32,Int32) | Prefix | ProjectileManager_FireProjectile_Override
+patch missing: Overload.ProjectileManager::FireProjectile(ProjPrefab,Vector3,Quaternion,GameObject,Single,ProjTeam,WeaponUnlock,Boolean,Int32,Int32) | Transpiler | MPClientExtrapolation_FireProjectile
+patch missing: Overload.ProjectileManager::FireProjectile(ProjPrefab,Vector3,Quaternion,GameObject,Single,ProjTeam,WeaponUnlock,Boolean,Int32,Int32) | Transpiler | MPFirePacketEnhancement_ProjectileManager_FireProjectile
+il only in base: Overload.ProjectileManager::FireProjectile(ProjPrefab,Vector3,Quaternion,GameObject,Single,ProjTeam,WeaponUnlock,Boolean,Int32,Int32)
+
+# Override: full copy of UIElement.DrawGraphicsMenu replaces 2 transpilers.
+patch added: Overload.UIElement::DrawGraphicsMenu() | Prefix | UIElement_DrawGraphicsMenu_Override
+patch missing: Overload.UIElement::DrawGraphicsMenu() | Transpiler | FramerateLimiter+FrameLimiter_DrawGraphicsMenu
+patch missing: Overload.UIElement::DrawGraphicsMenu() | Transpiler | Menus_UIElement_DrawGraphicsMenu
+il only in base: Overload.UIElement::DrawGraphicsMenu()
+
+# Override: full copy of UIElement.DrawHUDScoreInfo replaces 2 transpilers.
+patch added: Overload.UIElement::DrawHUDScoreInfo(Vector2) | Prefix | UIElement_DrawHUDScoreInfo_Override
+patch missing: Overload.UIElement::DrawHUDScoreInfo(Vector2) | Transpiler | DrawHUDScoreInfo
+patch missing: Overload.UIElement::DrawHUDScoreInfo(Vector2) | Transpiler | MPScoreboards_UIElement_DrawHUDScoreInfo
+il only in base: Overload.UIElement::DrawHUDScoreInfo(Vector2)
+
+# Override: full copy of UIElement.DrawMpDeathOverlay replaces 2 transpilers.
+patch added: Overload.UIElement::DrawMpDeathOverlay() | Prefix | UIElement_DrawMpDeathOverlay_Override
+patch missing: Overload.UIElement::DrawMpDeathOverlay() | Transpiler | MPDeathReview_UIElement_DrawMpDeathOverlay
+patch missing: Overload.UIElement::DrawMpDeathOverlay() | Transpiler | MPPacketStatus_UIElement_DrawMpDeathOverlay
+il only in base: Overload.UIElement::DrawMpDeathOverlay()
+
+# Override: full copy of UIElement.DrawMpMiniScoreboard replaces 2 transpilers.
+patch added: Overload.UIElement::DrawMpMiniScoreboard(Vector2&) | Prefix | UIElement_DrawMpMiniScoreboard_Override
+patch missing: Overload.UIElement::DrawMpMiniScoreboard(Vector2&) | Transpiler | DrawMpMiniScoreboard
+patch missing: Overload.UIElement::DrawMpMiniScoreboard(Vector2&) | Transpiler | MPScoreboards_UIElement_DrawMpMiniScoreboard
+il only in base: Overload.UIElement::DrawMpMiniScoreboard(Vector2&)
+
+# Override: full copy of UIElement.DrawMpPreMatchMenu replaces 2 transpilers.
+patch added: Overload.UIElement::DrawMpPreMatchMenu() | Prefix | UIElement_DrawMpPreMatchMenu_Override
+patch missing: Overload.UIElement::DrawMpPreMatchMenu() | Transpiler | MPRoundInfo_UIElement_DrawMpPreMatchMenu
+patch missing: Overload.UIElement::DrawMpPreMatchMenu() | Transpiler | MPTeamsLobbyPos
+il only in base: Overload.UIElement::DrawMpPreMatchMenu()
+
+# Override: full copy of UIElement.DrawRecentKillsMP replaces 2 transpilers. MPPlayerDistinction (kill-feed player colours) matched nothing in the mcs build only; the override calls its helpers like the Roslyn/Visual Studio build did.
+patch added: Overload.UIElement::DrawRecentKillsMP(Vector2) | Prefix | UIElement_DrawRecentKillsMP_Override
+patch missing: Overload.UIElement::DrawRecentKillsMP(Vector2) | Transpiler | MPColoredPlayerNames+MPPlayerDistinction_UIElement_DrawRecentKillsMP
+patch missing: Overload.UIElement::DrawRecentKillsMP(Vector2) | Transpiler | MPTeams_UIElement_DrawRecentKillsMP
+il only in base: Overload.UIElement::DrawRecentKillsMP(Vector2)
+
+# Override: full copy of UIElement.DrawScoresForTeam replaces 2 transpilers.
+patch added: Overload.UIElement::DrawScoresForTeam(MpTeam,Vector2,Single,Single,Single,Single,Single) | Prefix | UIElement_DrawScoresForTeam_Override
+patch missing: Overload.UIElement::DrawScoresForTeam(MpTeam,Vector2,Single,Single,Single,Single,Single) | Transpiler | MPTeamsScoresForTeam
+patch missing: Overload.UIElement::DrawScoresForTeam(MpTeam,Vector2,Single,Single,Single,Single,Single) | Transpiler | MPTeams_UIElement_DrawScoresForTeams
+il only in base: Overload.UIElement::DrawScoresForTeam(MpTeam,Vector2,Single,Single,Single,Single,Single)
+
+# Override: full copy of UIManager.Draw replaces 2 transpilers.
+patch added: Overload.UIManager::Draw() | Prefix | UIManager_Draw_Override
+patch missing: Overload.UIManager::Draw() | Transpiler | Debugging_UIManager_Draw
+patch missing: Overload.UIManager::Draw() | Transpiler | Hud+Hud_UIManager_Draw
+il only in base: Overload.UIManager::Draw()
+
+# MPSoundOcclusion: the transpiler looked for `call AudioSource.Play`, the IL has `callvirt`, so it matched nothing and each 3D sound started twice. Removed it and the second Play in the postfix; the engine's own Play stays.
+patch missing: UnityAudio::PlaySound(Int32,Vector3,Single,Single,Single,SoundType,Boolean,Single) | Transpiler | MPSoundOcclusion_UnityAudio_PlaySound
+il only in base: UnityAudio::PlaySound(Int32,Vector3,Single,Single,Single,SoundType,Boolean,Single)
+
+# Support for Overload builds older than 1.1.1886 removed (user decision 2026-12-04). These transpilers changed nothing on 1.1.1886: the shipped IL already has 16 players and the read fix.
+patch missing: LocalLANHost+<DoBackfillRequest>c__Iterator4::MoveNext() | Transpiler | MPMaxPlayerBackfill
+patch missing: LocalLANHost+<FindGameSessionToCreate>c__Iterator2::MoveNext() | Transpiler | MPMaxPlayerFindGameSess
+patch missing: NetworkMatch::InitLobby() | Transpiler | MPMaxInitLobby
+patch missing: Overload.BroadcastState+ClientReadState::ProcessPacket(Byte[]) | Transpiler | BroadcastStateReadFix
+patch missing: Overload.Client::ConfigureConnection() | Transpiler | MPMaxClientConfig
+patch missing: Overload.Server::ConfigureConnection() | Transpiler | MPMaxPlayerServConn
+patch missing: Overload.ServerPing::Update() | Transpiler | MPMaxServerPing
+il only in base: LocalLANHost+<DoBackfillRequest>c__Iterator4::MoveNext()
+il only in base: LocalLANHost+<FindGameSessionToCreate>c__Iterator2::MoveNext()
+il only in base: NetworkMatch::InitLobby()
+il only in base: Overload.BroadcastState+ClientReadState::ProcessPacket(Byte[])
+il only in base: Overload.Client::ConfigureConnection()
+il only in base: Overload.Server::ConfigureConnection()
+il only in base: Overload.ServerPing::Update()
+
+# Dead transpilers removed: DrawTeamScoreSmall compared an ldsfld operand with a MethodInfo, and both targets have a prefix that always returns false.
+patch missing: Overload.UIElement::DrawMpOverlayLoadout(Vector2,Boolean,Boolean,Boolean,Boolean) | Transpiler | MPDeathReview_UIElement_DrawMpOverlayLoadout
+patch missing: Overload.UIElement::DrawTeamScoreSmall(Vector2,MpTeam,Int32,Single,Boolean) | Transpiler | MPScoreboards_UIElement_DrawTeamScoreSmall
+il only in base: Overload.UIElement::DrawMpOverlayLoadout(Vector2,Boolean,Boolean,Boolean,Boolean)
+il only in base: Overload.UIElement::DrawTeamScoreSmall(Vector2,MpTeam,Int32,Single,Boolean)

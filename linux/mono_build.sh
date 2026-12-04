@@ -27,10 +27,12 @@ if ! test -d "${OLPATH}/Overload_Data"; then
     exit 1
 fi
 
-echo ../GameMod/*.cs
+python3 ../tools/check_hooks.py || exit 1
+
+mapfile -t SOURCES < <(find ../GameMod -name '*.cs' | LC_ALL=C sort)
 
 LANG_RESOURCES=""
-for f in ../GameMod/Resources/lang/*.txt; do
+for f in ../GameMod/Core/Resources/lang/*.txt; do
     test -e "$f" && LANG_RESOURCES="$LANG_RESOURCES -resource:$f,GameMod.Resources.lang.$(basename "$f")"
 done
 
@@ -53,12 +55,10 @@ mcs \
     -r:../GameMod/0Harmony.dll \
     -target:library \
     -sdk:2 \
-    -resource:../GameMod/Resources/meshes,GameMod.Resources.meshes \
+    -resource:../GameMod/Core/Resources/meshes,GameMod.Resources.meshes \
     $LANG_RESOURCES \
     -out:GameMod.dll \
-    ../GameMod/*.cs \
-    ../GameMod/*/*.cs \
-    ../GameMod/Replay/*/*.cs
+    "${SOURCES[@]}"
 
 if [ $? -ne 0 ]; then
     exit 1
