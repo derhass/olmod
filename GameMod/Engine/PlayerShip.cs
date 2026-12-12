@@ -100,6 +100,18 @@ namespace GameMod.Hooks
         }
     }
 
+    [HarmonyPatch(typeof(PlayerShip), "AllowedToUseFullChat")]
+    class LobbyBotsPage_PlayerShip_AllowedToUseFullChat
+    {
+        static bool Prefix(ref bool __result)
+        {
+            if (!Bots.LobbyBotsPage.IsOpen)
+                return true;
+            __result = false;
+            return false;
+        }
+    }
+
     [HarmonyPatch(typeof(PlayerShip), "UpdateReadImmediateControls")]
     internal class MPLoadouts_PlayerShip_UpdateReadImmediateControls
     {
