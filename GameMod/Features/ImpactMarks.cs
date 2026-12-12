@@ -21,8 +21,8 @@ namespace GameMod
         private const float BATCH_SECONDS = 2f;     // so the marks of one batch fade at most 2 s apart
         private const int GRID = 5;                 // vertices per side; odd, so one sits on the hit point
         private const int VERTS = GRID * GRID;
-        private const float HOLD_SECONDS = 60f;
-        private const float FADE_SECONDS = 5f;
+        private const float HOLD_SECONDS = 12f;
+        private const float FADE_SECONDS = 3f;
         private const float WALL_OFFSET = 0.02f;    // metres off the wall: against z-fighting, and the grid's chords across a bump
         private const int LEVEL_MASK = 1 << (int)UnityObjectLayers.LEVEL;
         private const int PLACED_PER_FRAME = 8;     // at most 200 raycasts in a frame, however much fire lands at once
@@ -82,7 +82,7 @@ namespace GameMod
         // A row on the PERFORMANCE page of ADVANCED GRAPHICS OPTIONS, below GpuPerf's three.
         public static void DrawOption(UIElement uie, Vector2 position)
         {
-            uie.SelectAndDrawStringOptionItem(Loc.LS("IMPACT MARKS"), position, 3, MenuManager.GetToggleSetting(enabledVal), Loc.LS("SHOTS LEAVE SCORCH MARKS ON WALLS THAT FADE AFTER A MINUTE"));
+            uie.SelectAndDrawStringOptionItem(Loc.LS("IMPACT MARKS"), position, 3, MenuManager.GetToggleSetting(enabledVal), Loc.LS("SHOTS LEAVE SCORCH MARKS ON WALLS THAT FADE AFTER 15 SECONDS"));
         }
 
         public static void HandleSelection(int selection)
