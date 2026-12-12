@@ -20,6 +20,7 @@ namespace GameMod
         static readonly MethodInfo updatePatchInfo = AccessTools.Method(sharedState, "UpdatePatchInfo");
         static readonly MethodInfo getPatchInfo = AccessTools.Method(sharedState, "GetPatchInfo");
         static readonly MethodInfo serialize = AccessTools.Method(AccessTools.TypeByName("HarmonyLib.PatchInfoSerialization"), "Serialize");
+        static readonly MethodInfo markForNoInlining = AccessTools.Method(AccessTools.TypeByName("HarmonyLib.Memory"), "MarkForNoInlining");
 
         static void Deferred() { }
 
@@ -27,7 +28,7 @@ namespace GameMod
         {
             try
             {
-                if (updateWrapper == null || updatePatchInfo == null || getPatchInfo == null || serialize == null || AccessTools.Field(sharedState, "state") == null)
+                if (updateWrapper == null || updatePatchInfo == null || getPatchInfo == null || serialize == null || markForNoInlining == null || AccessTools.Field(sharedState, "state") == null)
                     throw new MissingMemberException("Harmony internals not found");
                 var self = new Harmony("olmod.faststartup");
                 self.Patch(updateWrapper, new HarmonyMethod(AccessTools.Method(typeof(FastStartup), "DeferWrapper")));
@@ -47,6 +48,8 @@ namespace GameMod
             finally
             {
                 deferring = false;
+                foreach (var original in pending)
+                    markForNoInlining.Invoke(null, new object[] { original });
                 foreach (var original in pending)
                 {
                     try
