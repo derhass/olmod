@@ -27,9 +27,8 @@ see [the section on privilege management below](#privilege-management) for detai
  * `/LISTPLAYERS [connectionId1 [connectionId2]]`: List players by their connection ID. If no arguments are given, all players are listed. If a single argument is given, it is treated as a connection ID and only
    the player on that ID is queried. If two arguments are given (separated by a single space character), they are treated as a range of connection IDs. Since the chat history shows at most 8 entries, you can split it into multiple queries that way.
  * `/ADDBOT [difficulty] [name][:loadout[:team]]`: add one server bot, in the lobby or during the match (the match must allow join in progress). The difficulty is the number in the bot tag `[n] BOT`, `0` (TRAINEE) to `7` (NIGHTMARE), a higher number is a stronger bot, or the difficulty name, or `RANDOM`. The loadout is `WEAPON+WEAPON/MISSILE+MISSILE` with the names of the game's weapons and missiles, `NONE` or `RANDOM`, for example `IMPULSE+NONE/FALCON+RANDOM`. The team is `AUTO`, `RANDOM` or the team number. The default is `2` (HOTSHOT). Without a name, the server gives the bot a number. The lobby BOTS page sends this command.
- * `/KICKBOT <bot>`: remove one server bot. Other players are not affected. The lobby BOTS page sends this command.
 
-After `/ADDBOT`, `/KICKBOT` or a `/KICK` of a bot, BOTS AUTOMATIC LEAVE stops for the rest of the match.
+After `/ADDBOT` or a `/KICK` of a bot, BOTS AUTOMATIC LEAVE stops for the rest of the match.
 
 ### Player Selection and Name Matching
 

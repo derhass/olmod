@@ -155,7 +155,7 @@ namespace GameMod.Bots
             int selection = UIManager.m_menu_selection;
             if (selection >= SELECTION_REMOVE && selection < SELECTION_REMOVE + 64)
             {
-                SendCommand("/KICKBOT C:" + (selection - SELECTION_REMOVE));
+                SendCommand("/KICK C:" + (selection - SELECTION_REMOVE));
                 return;
             }
             if (MenuManager.m_menu_micro_state == 0 && selection == SELECTION_OPEN)

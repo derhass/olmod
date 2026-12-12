@@ -133,7 +133,6 @@ namespace GameMod {
             SwitchTeam,
             ListPlayers,
             AddBot,
-            KickBot,
         }
 
         // properties:
@@ -259,9 +258,6 @@ namespace GameMod {
             } else if (cmdName == "ADDBOT") {
                 cmd = Command.AddBot;
                 needAuth = true;
-            } else if (cmdName == "KICKBOT") {
-                cmd = Command.KickBot;
-                needAuth = true;
             }
         }
 
@@ -359,9 +355,6 @@ namespace GameMod {
                     break;
                 case Command.AddBot:
                     result = DoAddBot();
-                    break;
-                case Command.KickBot:
-                    result = DoKickBot();
                     break;
                 default:
                     Debug.LogFormat("[ChatCmd] {0}: {1} {2} was not handled by server", cmd, cmdName, arg);
@@ -819,22 +812,6 @@ namespace GameMod {
                 return false;
             }
             ReturnTo(String.Format("ADDBOT: {0} ({1}) added by {2}", added.PilotName, GameMod.Bots.BotSettings.TierName(added.Tier), senderEntry.name));
-            return false;
-        }
-
-        public bool DoKickBot()
-        {
-            if (String.IsNullOrEmpty(arg) || !SelectPlayer(arg)) {
-                ReturnToSender(String.Format("KICKBOT: bot {0} not found", arg));
-                return false;
-            }
-            if (!GameMod.Bots.Hosting.IsBot(selectedPlayerConnectionId)) {
-                ReturnToSender(String.Format("KICKBOT: {0} is not a bot", selectedPlayerEntry.name));
-                return false;
-            }
-            GameMod.Bots.Hosting.StopReplacingWithHumans();
-            ReturnTo(String.Format("KICKBOT: {0} kicked by {1}", selectedPlayerEntry.name, senderEntry.name), -1, selectedPlayerConnectionId);
-            MPBanPlayers.KickPlayer(selectedPlayerConnectionId, selectedPlayerEntry.name);
             return false;
         }
 
