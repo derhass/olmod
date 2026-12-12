@@ -26,7 +26,8 @@ namespace GameMod {
             position.y += ITEM_SPACING;
             uie.SelectAndDrawStringOptionItem(Loc.LS("DISTINCT MULTIPLAYER KILL SOUNDS"), position, 8, (MPSoundExt.mms_distinct_kill_sound ? "ON" : "OFF"), Loc.LS("PLAY A DISTINCT SOUND EFFECT FOR YOUR OWN KILLS IN MULTIPLAYER"));
             position.y += ITEM_SPACING;
-            uie.SelectAndDrawItem("REINITIALIZE AUDIO DEVICE", position, 9, false);
+            uie.SelectAndDrawItem("REINITIALIZE AUDIO DEVICE", position + Vector2.left * 175f, 9, false, 0.6f);
+            uie.SelectAndDrawItem("AUDIO LATENCY TEST", position + Vector2.right * 175f, LatencyTest.SoundMenuSelection, false, 0.6f);
         }
 
         // First SelectAndDrawStringOptionItem() after "SPEAKER MODE" string, draw our menu
@@ -114,6 +115,9 @@ namespace GameMod {
                 case 10:
                     MenuMusic.CycleMode(UIManager.m_select_dir);
                     MenuManager.PlaySelectSound(1f);
+                    break;
+                case LatencyTest.SoundMenuSelection:
+                    LatencyTest.Open();
                     break;
             }
         }

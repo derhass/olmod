@@ -679,6 +679,16 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(UIElement), "Draw")]
+    class LatencyTestScreen_UIElement_Draw
+    {
+        static void Postfix(UIElement __instance)
+        {
+            if (__instance.m_type == LatencyTest.uiLatencyTest && !__instance.m_fade_die)
+                LatencyTestScreen.Draw(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(UIElement), "Draw")]
     class DemosMenu_UIElement_Draw
     {
         static void Postfix(UIElement __instance)

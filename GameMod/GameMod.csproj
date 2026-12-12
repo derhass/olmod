@@ -219,6 +219,12 @@
     <Compile Include="Features\AlwaysCloaked.cs" />
     <Compile Include="Features\AmbientUnload.cs" />
     <Compile Include="Features\Anticheat.cs" />
+    <Compile Include="Features\AudioLatency\ClickToEar.cs" />
+    <Compile Include="Features\AudioLatency\LatencyTest.cs" />
+    <Compile Include="Features\AudioLatency\LinuxMicrophone.cs" />
+    <Compile Include="Features\AudioLatency\MicrophoneInput.cs" />
+    <Compile Include="Features\AudioLatency\UI\LatencyTestScreen.cs" />
+    <Compile Include="Features\AudioLatency\WindowsMicrophone.cs" />
     <Compile Include="Features\AudioTaunts.cs" />
     <Compile Include="Features\AutoSelect\AutoSelection.cs" />
     <Compile Include="Features\AutoSelect\UI\AutoSelectionUI.cs" />

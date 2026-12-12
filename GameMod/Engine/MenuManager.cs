@@ -440,6 +440,16 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(MenuManager), "Update")]
+    class LatencyTest_MenuManager_Update
+    {
+        static void Postfix(ref float ___m_menu_state_timer)
+        {
+            if (MenuManager.m_menu_state == LatencyTest.msLatencyTest)
+                LatencyTest.MenuUpdate(ref ___m_menu_state_timer);
+        }
+    }
+
+    [HarmonyPatch(typeof(MenuManager), "Update")]
     class DemosMenu_MenuManager_Update
     {
         static void Postfix(ref float ___m_menu_state_timer)

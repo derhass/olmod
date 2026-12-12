@@ -12,6 +12,7 @@ namespace GameMod.Perf
     {
         public static bool Precise = true;
         public static double SpinMarginMs = 1.5;
+        public static int ForcedFramerate;
 
         static int deadlineFramerate;
         static long nextDeadline;
@@ -26,7 +27,9 @@ namespace GameMod.Perf
                 return;
             }
             int target;
-            if (FramerateLimiter.target_framerate != 0)
+            if (ForcedFramerate > 0)
+                target = ForcedFramerate;
+            else if (FramerateLimiter.target_framerate != 0)
                 target = FramerateLimiter.target_framerate;
             else
                 target = GameManager.m_game_state == GameManager.GameState.GAMEPLAY ? -1 : 120;
