@@ -219,6 +219,7 @@
     <Compile Include="Features\AlwaysCloaked.cs" />
     <Compile Include="Features\AmbientUnload.cs" />
     <Compile Include="Features\Anticheat.cs" />
+    <Compile Include="Features\AudioBuffer.cs" />
     <Compile Include="Features\AudioLatency\ClickToEar.cs" />
     <Compile Include="Features\AudioLatency\LatencyTest.cs" />
     <Compile Include="Features\AudioLatency\LinuxMicrophone.cs" />

@@ -7,7 +7,7 @@ using UnityEngine;
 namespace GameMod {
     class Menus_UIElement_DrawSoundMenu
     {
-        private const float ITEM_SPACING = 56f;
+        private const float ITEM_SPACING = 48f;
 
         private static void DrawMenuMusicOption(UIElement uie, ref Vector2 position)
         {
@@ -17,6 +17,8 @@ namespace GameMod {
 
         private static void DrawAdditionalSoundOptions(UIElement uie, ref Vector2 position)
         {
+            position.y += ITEM_SPACING;
+            uie.SelectAndDrawStringOptionItem(Loc.LS("AUDIO BUFFER SIZE"), position, 12, AudioBuffer.SizeName(), Loc.LS("A SMALLER BUFFER PLAYS SOUNDS SOONER. USE A LARGER BUFFER IF THE SOUND CRACKLES"));
             position.y += ITEM_SPACING;
             uie.SelectAndDrawSliderItem("AUDIO TAUNT VOLUME", position, 5, MPAudioTaunts.AClient.audio_taunt_volume / 100f);
             position.y += ITEM_SPACING;
@@ -104,16 +106,15 @@ namespace GameMod {
                     MenuManager.PlaySelectSound(1f);
                     break;
                 case 9:
-                    AudioSettings.Reset(AudioSettings.GetConfiguration());
-                    GameManager.m_audio.SFXVolume = MenuManager.opt_volume_sfx;
-                    GameManager.m_audio.MusicVolume = MenuManager.opt_volume_music;
-                    GameManager.m_audio.VoiceVolume = MenuManager.opt_volume_voice;
-                    GameManager.m_audio.AmbientVolume = MenuManager.opt_volume_ambient;
-                    MPInstareap.ReloadSoundEffects();
+                    AudioBuffer.ResetAudioDevice();
                     MenuManager.PlaySelectSound(1f);
                     break;
                 case 10:
                     MenuMusic.CycleMode(UIManager.m_select_dir);
+                    MenuManager.PlaySelectSound(1f);
+                    break;
+                case 12:
+                    AudioBuffer.CycleSize(UIManager.m_select_dir);
                     MenuManager.PlaySelectSound(1f);
                     break;
                 case LatencyTest.SoundMenuSelection:

@@ -218,6 +218,15 @@ namespace GameMod.Hooks
     }
 
     [HarmonyPatch(typeof(GameManager), "Awake")]
+    class AudioBuffer_GameManager_Awake
+    {
+        static void Prefix()
+        {
+            AudioBuffer.ApplyStoredSize();
+        }
+    }
+
+    [HarmonyPatch(typeof(GameManager), "Awake")]
     class MPAudioTaunts_GameManager_Awake
     {
         static void Postfix()
