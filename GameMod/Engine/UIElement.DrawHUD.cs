@@ -261,10 +261,7 @@ namespace GameMod.Overrides
                     vector.x = UIManager.UI_RIGHT - 20f;
                     alpha2 = uie.m_alpha;
                     uie.m_alpha = Mathf.Min(getAlphaEyeGaze(uie, "upperright"), alpha2);
-                    if (!GameplayManager.IsMultiplayerActive)
-                    {
-                        DrawXPTotalSmall(uie, vector);
-                    }
+                    DrawXPTotalSmall(uie, vector);
                     vector.y += 26f;
                     vector.x -= 89f;
                     uie.DrawHUDScoreInfo(vector);
