@@ -362,10 +362,7 @@ namespace GameMod {
             C.m_pos = Vector3.LerpUnclamped(A.m_pos, B.m_pos, t);
             C.m_rot = Quaternion.SlerpUnclamped(A.m_rot, B.m_rot, t);
             C.m_vel = Vector3.LerpUnclamped(A.m_vel, B.m_vel, t);
-            Quaternion A_vrot = Quaternion.Euler(A.m_vrot);
-            Quaternion B_vrot = Quaternion.Euler(C.m_vrot);
-            Quaternion C_vrot = Quaternion.SlerpUnclamped(A_vrot,B_vrot, t);
-            C.m_vrot = C_vrot.eulerAngles;
+            C.m_vrot = Vector3.LerpUnclamped(A.m_vrot, B.m_vrot, t);
             C.m_net_id = A.m_net_id;
         }
 
