@@ -56,6 +56,7 @@ mcs \
     -target:library \
     -sdk:2 \
     -resource:../GameMod/Core/Resources/meshes,GameMod.Resources.meshes \
+    -optimize+ \
     $LANG_RESOURCES \
     -out:GameMod.dll \
     "${SOURCES[@]}"
