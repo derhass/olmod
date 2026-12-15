@@ -358,6 +358,12 @@ process_data(const char *fname, char *data, size_t size)
 					funcs[function] = funcId;
 				} else {
 					if (interval-1 < intervals && function < functions) {
+						size_t j;
+						for (j=pos; j<field;j++) {
+							if (data[j] == ',') {
+								data[j] = '.';
+							}
+						}
 						matrix[function*intervals + interval-1] = strtod(data+pos, NULL);
 					} else {
 						funcNames[function] = data+pos;
