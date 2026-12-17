@@ -119,6 +119,7 @@ namespace GameMod
                 instareap = false,
                 instareapRapidFire = false,
                 damageNumbers = true,
+                rollSpeedLimit = 7,
                 assistScoring = true,
                 teamCount = 2,
                 shipMeshCollider = 2,
@@ -168,6 +169,7 @@ namespace GameMod
                 teamCount = 2,
                 shipMeshCollider = 2,
                 damageNumbers = true,
+                rollSpeedLimit = 7,
                 thunderboltPassthrough = false,
                 loadoutFilterBitmask = MPLoadouts.MASK_DEFAULT,
                 serverOptimizations = true
@@ -214,6 +216,7 @@ namespace GameMod
                 teamCount = 2,
                 shipMeshCollider = 0,
                 damageNumbers = false,
+                rollSpeedLimit = 7,
                 thunderboltPassthrough = false
             });
 
